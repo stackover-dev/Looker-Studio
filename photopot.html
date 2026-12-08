@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  
+
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stackover-dev.github.io/Looker-Studio/photopot.html">
   <meta property="og:title" content="포토팟 - 월간 퍼포먼스 광고 성과 보고서">
   <meta property="og:description" content="포토팟 디지털 매체 결산 보고서입니다.">
   <meta property="og:image" content="https://stackover-dev.github.io/Looker-Studio/og-imageg.png?v=20261118">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="포토팟 - 월간 퍼포먼스 광고 성과 보고서">
+  <meta name="twitter:description" content="포토팟 디지털 매체 결산 보고서입니다.">
+  <meta name="twitter:image" content="https://stackover-dev.github.io/Looker-Studio/og-imageg.png?v=20261118">
+
   <link rel="icon" type="image/png" href="./favicon-497.png">
 
   <title>포토팟 - 퍼포먼스 마케팅 통합 보고서</title>
@@ -258,7 +267,8 @@
         </h1>
       </div>
 
-      <div class="flex items-center justify-end ml-auto">
+      <div class="flex items-center justify-end gap-2 ml-auto">
+        <nav id="dynamic-period-nav" class="flex items-center gap-1.5 overflow-x-auto py-1"></nav>
         <button type="button" onclick="openPdfSelectModal()" class="no-print px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition flex items-center justify-center space-x-1.5 shadow-md shadow-indigo-950/60 cursor-pointer shrink-0">
           <span>📄 PDF 리포트 다운로드</span>
         </button>
@@ -288,8 +298,7 @@
         </h2>
         <span class="text-[11px] text-slate-400 font-mono" id="strategy-period-label">결산 데이터 조회 중</span>
       </div>
-      <div id="strategy-comment-body" class="text-xs sm:text-sm text-slate-200 leading-relaxed overflow-x-auto w-full">
-      </div>
+      <div id="strategy-comment-body" class="text-xs sm:text-sm text-slate-200 leading-relaxed overflow-x-auto w-full"></div>
     </section>
 
     <!-- 4. 운영 이슈 분석 및 사후 대응 내역 -->
@@ -300,13 +309,11 @@
         </h2>
         <h3 class="text-sm font-bold text-slate-100 mt-1">운영 이슈 분석 및 사후 대응 내역</h3>
       </div>
-      <div id="anomaly-comment-body" class="text-xs sm:text-sm leading-relaxed overflow-x-auto w-full">
-      </div>
+      <div id="anomaly-comment-body" class="text-xs sm:text-sm leading-relaxed overflow-x-auto w-full"></div>
     </section>
 
     <!-- 5. 핵심 지표 KPI 카드 -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 print-kpi-grid" id="kpi-cards-container">
-    </section>
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 print-kpi-grid" id="kpi-cards-container"></section>
 
     <!-- 6. 차트 영역 -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 print-chart-grid">
@@ -345,8 +352,7 @@
           ※ 본 지표는 단순 수치 비교이며, 매체별 광고 특성과 그에 따른 고객 의도(Intent) 반영 수준 등의 차이가 존재합니다.
         </p>
 
-        <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-around text-xs font-semibold" id="donut-legend-info">
-        </div>
+        <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-around text-xs font-semibold" id="donut-legend-info"></div>
       </div>
 
     </section>
@@ -364,8 +370,7 @@
           등록 소재: <span id="creative-count-badge">0</span>건
         </span>
       </div>
-      <div id="creative-container" class="layout-magazine-grid">
-      </div>
+      <div id="creative-container" class="layout-magazine-grid"></div>
     </section>
 
     <!-- 7. 일별 성과 상세 집계 내역 -->
@@ -375,17 +380,15 @@
           <h3 class="text-xs sm:text-sm font-bold text-white">일별 성과 상세 집계 내역</h3>
           <p class="text-[11px] text-slate-400 mt-0.5">상단 선택 매체 기준 테이블 (최신순 정렬)</p>
         </div>
-        <div class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-800 text-blue-400 border border-slate-700">
+        <div class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-800 text-blue-400 border border-slate-700" id="table-period-badge">
           집계 일수: <span id="table-row-count">0</span>일
         </div>
       </div>
 
       <div class="overflow-x-auto w-full">
         <table class="w-full text-left text-xs whitespace-nowrap min-w-[520px]" id="performance-table">
-          <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800 font-medium" id="table-header-row">
-          </thead>
-          <tbody id="pivot-table-body" class="divide-y divide-slate-800/60 font-mono text-slate-200">
-          </tbody>
+          <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800 font-medium" id="table-header-row"></thead>
+          <tbody id="pivot-table-body" class="divide-y divide-slate-800/60 font-mono text-slate-200"></tbody>
         </table>
       </div>
     </section>
@@ -456,7 +459,7 @@
   <div class="modal-blur-overlay no-print" id="creativeDetailModal" onclick="closeCreativeModal()">
     <div class="modal-scale-content" onclick="event.stopPropagation()">
       <div class="w-full bg-slate-950 rounded-xl mb-4 border border-slate-800 p-2 flex justify-center items-center overflow-hidden">
-        <img id="modal-creative-img" src="" class="max-w-full max-h-[60vh] object-contain rounded-lg" alt="소재 이미지">
+        <img id="modal-creative-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="max-w-full max-h-[60vh] object-contain rounded-lg" alt="소재 이미지">
       </div>
       <h2 id="modal-creative-title" class="text-lg font-bold text-white mb-2"></h2>
       <p id="modal-creative-feedback" class="text-slate-300 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap bg-slate-900/60 p-3.5 rounded-xl border border-slate-800"></p>
@@ -466,16 +469,16 @@
 
   <script>
     // 1. 도넛 차트 네온 글로우 플러그인
-    const neonGlowPlugin = {
+    var neonGlowPlugin = {
       id: 'neonGlowPlugin',
-      beforeDraw: (chart) => {
+      beforeDraw: function(chart) {
         if (chart.config.type !== 'doughnut') return;
-        const ctx = chart.ctx;
-        const glowIdx = chart.config.data.activeGlowIndex;
+        var ctx = chart.ctx;
+        var glowIdx = chart.config.data.activeGlowIndex;
 
         if (glowIdx !== undefined && glowIdx !== null && glowIdx !== -1) {
-          const meta = chart.getDatasetMeta(0);
-          const arc = meta.data[glowIdx];
+          var meta = chart.getDatasetMeta(0);
+          var arc = meta.data[glowIdx];
           if (arc) {
             ctx.save();
             ctx.shadowColor = chart.config.data.datasets[0].backgroundColor[glowIdx];
@@ -488,52 +491,57 @@
         }
       }
     };
-    Chart.register(neonGlowPlugin);
+    if (typeof Chart !== 'undefined') {
+      try { Chart.register(neonGlowPlugin); } catch (e) {}
+    }
 
     // 2. 전역 상태 및 매체 레이블 맵
-    const TARGET_CLIENT = "포토팟";
-    const MEDIA_LABEL_MAP = {
+    var TARGET_CLIENT = "포토팟";
+    var MEDIA_LABEL_MAP = {
       ALL: '통합(전체)',
       Naver: '네이버 검색',
       Meta: '메타 (DA/SA)',
       Google: '구글 애즈'
     };
 
-    let matchedClientDisplayName = "포토팟";
-    let activeTab = 'ALL';
-    let currentPeriod = "";
-    let clientDb = null;
-    let actualRawDataset = [];
-    let currentPeriodData = null;
-    let dynamicColumns = [];
-    let currentCreativesList = [];
-    let disableChartAnimOnce = false;
+    var matchedClientDisplayName = "포토팟";
+    var activeTab = 'ALL';
+    var currentPeriod = "";
+    var clientRecord = null;
+    var actualRawDataset = [];
+    var currentPeriodData = null;
+    var dynamicColumns = [];
+    var currentCreativesList = [];
+    var disableChartAnimOnce = false;
 
-    let trendChartInstance = null;
-    let donutChartInstance = null;
+    var trendChartInstance = null;
+    var donutChartInstance = null;
 
-    const toCleanNumber = (val) => {
+    function toCleanNumber(val) {
       if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
       if (val === null || val === undefined) return 0;
-      const cleaned = String(val).replace(/[^0-9.-]/g, '');
-      const parsed = parseFloat(cleaned);
+      var cleaned = String(val).replace(/[^0-9.-]/g, '');
+      var parsed = parseFloat(cleaned);
       return Number.isFinite(parsed) ? parsed : 0;
-    };
+    }
 
-    const formatNum = (n) => Math.round(toCleanNumber(n)).toLocaleString('ko-KR');
+    function formatNum(n) {
+      return new Intl.NumberFormat('ko-KR').format(Math.round(toCleanNumber(n)));
+    }
 
+    // [안전 처리] 유니코드(\u0026) 이스케이프 사용으로 복사/에디터 저장 시 따옴표 깨짐 원천 차단
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '\u0026amp;')
+        .replace(/</g, '\u0026lt;')
+        .replace(/>/g, '\u0026gt;')
+        .replace(/"/g, '\u0026quot;')
+        .replace(/'/g, '\u0026#39;');
     }
 
     function normalizeMediaName(rawMedia) {
-      const m = String(rawMedia || '').trim();
-      const lower = m.toLowerCase();
+      var m = String(rawMedia || '').trim();
+      var lower = m.toLowerCase();
       if (!m) return 'Meta';
       if (lower.includes('naver') || lower.includes('네이버')) return 'Naver';
       if (lower.includes('meta') || lower.includes('메타') || lower.includes('facebook') || lower.includes('instagram')) return 'Meta';
@@ -542,24 +550,24 @@
     }
 
     function normalizeDateString(rawDate) {
-      const s = String(rawDate || '').trim();
+      var s = String(rawDate || '').trim();
       if (!s || s === '일자미상') return '일자미상';
-      const match = s.match(/(\d{4})[.\-\/\s]+(\d{1,2})[.\-\/\s]+(\d{1,2})/);
+      var match = s.match(/(\d{4})[.\-\/\s]+(\d{1,2})[.\-\/\s]+(\d{1,2})/);
       if (match) {
-        const yyyy = match[1];
-        const mm = match[2].length === 1 ? '0' + match[2] : match[2];
-        const dd = match[3].length === 1 ? '0' + match[3] : match[3];
-        return `${yyyy}-${mm}-${dd}`;
+        var yyyy = match[1];
+        var mm = match[2].length === 1 ? '0' + match[2] : match[2];
+        var dd = match[3].length === 1 ? '0' + match[3] : match[3];
+        return yyyy + '-' + mm + '-' + dd;
       }
       return s;
     }
 
     function normalizeDataset(rows) {
       if (!Array.isArray(rows)) return [];
-      return rows.map((row) => {
+      return rows.map(function(row) {
         if (!row || typeof row !== 'object') return null;
-        const normalized = Object.assign({}, row);
-        const rawD = row.date || row.Date || row['집행일자'] || row['일자'] || row['날짜'] || '';
+        var normalized = Object.assign({}, row);
+        var rawD = row.date || row.Date || row['집행일자'] || row['일자'] || row['날짜'] || '';
         normalized.date = normalizeDateString(rawD);
         normalized.media = normalizeMediaName(row.media || row.Media || row.platform || row.channel || row['매체'] || row['플랫폼']);
         normalized.impressions = toCleanNumber(row.impressions !== undefined ? row.impressions : (row.Impressions !== undefined ? row.Impressions : (row['노출수'] !== undefined ? row['노출수'] : row['노출'])));
@@ -571,9 +579,9 @@
 
     // 매체 키 정규화 비교 (ALL / Naver / Meta / Google 완전 분리)
     function matchMediaKey(keyName, tabKey) {
-      const k = String(keyName || '').trim().toLowerCase();
-      const t = String(tabKey || '').trim().toLowerCase();
-      if (t === 'all') return k === 'all' || k === '통합' || k === '통합(전체)';
+      var k = String(keyName || '').trim().toLowerCase();
+      var t = String(tabKey || '').trim().toLowerCase();
+      if (t === 'all') return k === 'all' || k === '통합' || k === '통합(전체)' || k === '전체';
       if (t === 'meta') return k.includes('meta') || k.includes('메타') || k.includes('facebook') || k.includes('instagram');
       if (t === 'naver') return k.includes('naver') || k.includes('네이버');
       if (t === 'google') return k.includes('google') || k.includes('구글');
@@ -588,13 +596,13 @@
       if (db["포토팟"]) {
         return { name: db["포토팟"].name || "포토팟", record: db["포토팟"] };
       }
-      for (const key in db) {
+      for (var key in db) {
         if (!Object.prototype.hasOwnProperty.call(db, key)) continue;
-        const item = db[key];
+        var item = db[key];
         if (!item) continue;
-        const keyLower = key.toLowerCase();
-        const nameLower = String(item.name || '').toLowerCase();
-        const fileLower = String(item.htmlFilename || '').toLowerCase();
+        var keyLower = key.toLowerCase();
+        var nameLower = String(item.name || '').toLowerCase();
+        var fileLower = String(item.htmlFilename || '').toLowerCase();
         if (
           keyLower.includes('photopot') ||
           key.includes('포토팟') ||
@@ -609,64 +617,157 @@
       return null;
     }
 
-    // 3. 비동기 원본 database.json 실시간 호출
-    document.addEventListener('DOMContentLoaded', async () => {
-      await loadLiveDatabase();
-      renderDashboard();
-    });
+    // 정원용 표본과 동일한 원격 + 로컬 병합 엔진
+    function mergeClientRecords(remoteRec, localRec) {
+      if (!remoteRec) return localRec;
+      if (!localRec) return remoteRec;
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeCreativeModal();
-        closePdfSelectModal();
+      var merged = Object.assign({}, remoteRec, localRec);
+      merged.months = Object.assign({}, remoteRec.months || {});
+
+      if (localRec.months && typeof localRec.months === 'object') {
+        Object.keys(localRec.months).forEach(function(periodKey) {
+          var rMonth = (remoteRec.months && remoteRec.months[periodKey]) || {};
+          var lMonth = localRec.months[periodKey] || {};
+
+          var useLocalDataset = Array.isArray(lMonth.rawDataset) && lMonth.rawDataset.length > 0 &&
+                                (!Array.isArray(rMonth.rawDataset) || lMonth.rawDataset.length >= rMonth.rawDataset.length);
+
+          merged.months[periodKey] = Object.assign({}, rMonth, lMonth, {
+            rawDataset: useLocalDataset ? lMonth.rawDataset : (rMonth.rawDataset || lMonth.rawDataset || []),
+            columns: (lMonth.columns && lMonth.columns.length > 0) ? lMonth.columns : (rMonth.columns || []),
+            comments: Object.assign({}, rMonth.comments || {}, lMonth.comments || {}),
+            creatives: (lMonth.creatives && Object.keys(lMonth.creatives).length > 0) ? lMonth.creatives : (rMonth.creatives || {})
+          });
+        });
       }
-    });
+      return merged;
+    }
 
+    function getReportDateRangeLabel(targetRows, periodObj) {
+      var rows = (Array.isArray(targetRows) && targetRows.length > 0) ? targetRows : actualRawDataset;
+      var validDates = [];
+
+      if (Array.isArray(rows) && rows.length > 0) {
+        rows.forEach(function(item) {
+          var d = normalizeDateString(item && item.date ? item.date : '');
+          if (d && d !== '일자미상' && validDates.indexOf(d) === -1) {
+            validDates.push(d);
+          }
+        });
+      }
+
+      if (validDates.length > 0) {
+        validDates.sort(function(a, b) { return a.localeCompare(b); });
+        return validDates[0] + ' ~ ' + validDates[validDates.length - 1];
+      }
+
+      if (periodObj) {
+        if (periodObj.startDate && periodObj.endDate) {
+          return normalizeDateString(periodObj.startDate) + ' ~ ' + normalizeDateString(periodObj.endDate);
+        }
+        if (periodObj.dateRange) {
+          return String(periodObj.dateRange).trim();
+        }
+      }
+
+      return currentPeriod ? ('기준: ' + currentPeriod + ' 결산') : '결산 기간 정보 없음';
+    }
+
+    // 3. 비동기 원본 database.json + localStorage 병합 호출
     async function loadLiveDatabase() {
-      const currentFilename = window.location.pathname.split('/').pop() || 'photopot.html';
-      const candidatePaths = [
+      var currentFilename = window.location.pathname.split('/').pop() || 'photopot.html';
+      var remoteDb = null;
+      var localDb = null;
+
+      var candidatePaths = [
         './database.json?t=' + Date.now(),
         '../database.json?t=' + Date.now(),
-        '/Looker-Studio/database.json?t=' + Date.now()
+        '/Looker-Studio/database.json?t=' + Date.now(),
+        '/adplanters/database.json?t=' + Date.now()
       ];
 
-      for (let i = 0; i < candidatePaths.length; i++) {
+      for (var i = 0; i < candidatePaths.length; i++) {
         try {
-          const res = await fetch(candidatePaths[i], { cache: 'no-store' });
+          var res = await fetch(candidatePaths[i], { cache: 'no-store' });
           if (res.ok) {
-            clientDb = await res.json();
+            remoteDb = await res.json();
             break;
           }
         } catch (e) {}
       }
 
-      if (!clientDb) {
-        const local = localStorage.getItem('MEDIA_REPORT_DB');
-        if (local) {
-          try { clientDb = JSON.parse(local); } catch (e) {}
-        }
-      }
+      try {
+        var local = localStorage.getItem('MEDIA_REPORT_DB');
+        if (local) localDb = JSON.parse(local);
+      } catch (e) {}
 
-      const matched = findPhotopotRecord(clientDb, currentFilename);
-      const clientObj = matched ? matched.record : null;
-      const matchedName = matched ? matched.name : TARGET_CLIENT;
+      var remoteMatch = findPhotopotRecord(remoteDb, currentFilename);
+      var localMatch = findPhotopotRecord(localDb, currentFilename);
+
+      var matchedName = TARGET_CLIENT;
+      if (remoteMatch && localMatch) {
+        matchedName = localMatch.name || remoteMatch.name;
+        clientRecord = mergeClientRecords(remoteMatch.record, localMatch.record);
+      } else if (remoteMatch) {
+        matchedName = remoteMatch.name;
+        clientRecord = remoteMatch.record;
+      } else if (localMatch) {
+        matchedName = localMatch.name;
+        clientRecord = localMatch.record;
+      }
 
       matchedClientDisplayName = matchedName;
-      const headerClientEl = document.getElementById('header-client-name');
+      var headerClientEl = document.getElementById('header-client-name');
       if (headerClientEl) headerClientEl.innerText = matchedName;
 
-      if (clientObj && clientObj.months) {
-        const periods = Object.keys(clientObj.months);
-        const populated = periods.filter(p => Array.isArray(clientObj.months[p].rawDataset) && clientObj.months[p].rawDataset.length > 0);
-        const targetPeriod = populated.length > 0 ? populated[populated.length - 1] : (periods[periods.length - 1] || "신규 집행 기간");
-
-        currentPeriod = targetPeriod;
-        setPeriodData(clientObj.months[currentPeriod]);
+      if (clientRecord && clientRecord.months) {
+        var periods = Object.keys(clientRecord.months);
+        var populated = periods.filter(function(p) {
+          return Array.isArray(clientRecord.months[p].rawDataset) && clientRecord.months[p].rawDataset.length > 0;
+        });
+        currentPeriod = populated.length > 0 ? populated[populated.length - 1] : (periods[periods.length - 1] || "신규 집행 기간");
+        setPeriodData(clientRecord.months[currentPeriod]);
+      } else {
+        currentPeriod = "신규 집행 기간";
+        setPeriodData(null);
       }
 
-      if (!currentPeriod) currentPeriod = "신규 집행 기간";
-      const stratPeriodLabel = document.getElementById('strategy-period-label');
-      if (stratPeriodLabel) stratPeriodLabel.innerText = `기준: ${currentPeriod} 결산`;
+      renderPeriodNavigation();
+      renderDashboard();
+    }
+
+    function renderPeriodNavigation() {
+      var navContainer = document.getElementById('dynamic-period-nav');
+      if (!navContainer) return;
+      navContainer.innerHTML = '';
+
+      if (!clientRecord || !clientRecord.months || Object.keys(clientRecord.months).length === 0) return;
+
+      var periods = Object.keys(clientRecord.months);
+      periods.forEach(function(p) {
+        var pObj = clientRecord.months[p];
+        var norm = normalizeDataset(pObj && pObj.rawDataset);
+        var labelRange = getReportDateRangeLabel(norm, pObj);
+
+        var aTag = document.createElement('a');
+        aTag.href = "javascript:void(0);";
+
+        if (p === currentPeriod) {
+          aTag.className = "px-3 py-1.5 text-xs font-semibold rounded-md border border-emerald-500/60 bg-emerald-500/10 text-emerald-400 shrink-0 font-mono";
+          aTag.innerText = labelRange;
+        } else {
+          aTag.className = "no-print px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-700 bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition shrink-0 font-mono";
+          aTag.innerText = labelRange;
+          aTag.onclick = function() {
+            currentPeriod = p;
+            setPeriodData(clientRecord.months[currentPeriod]);
+            renderPeriodNavigation();
+            renderDashboard();
+          };
+        }
+        navContainer.appendChild(aTag);
+      });
     }
 
     function setPeriodData(monthObj) {
@@ -674,9 +775,9 @@
       actualRawDataset = (monthObj && Array.isArray(monthObj.rawDataset))
         ? normalizeDataset(monthObj.rawDataset)
         : [];
-      
+
       // 비용(cost) 및 전환수(conv/result) 열 완전 제거
-      const baseCols = (monthObj && Array.isArray(monthObj.columns) && monthObj.columns.length > 0)
+      var baseCols = (monthObj && Array.isArray(monthObj.columns) && monthObj.columns.length > 0)
         ? monthObj.columns
         : [
             { key: 'impressions', label: '노출수', isConv: false },
@@ -684,14 +785,14 @@
             { key: 'clicks', label: '클릭수', isConv: false }
           ];
 
-      dynamicColumns = baseCols.filter(c =>
-        c &&
-        c.key !== 'cost' &&
-        c.key !== 'conv' &&
-        c.key !== 'result' &&
-        !String(c.label || '').includes('비용') &&
-        !String(c.label || '').includes('전환')
-      );
+      dynamicColumns = baseCols.filter(function(c) {
+        return c &&
+          c.key !== 'cost' &&
+          c.key !== 'conv' &&
+          c.key !== 'result' &&
+          !String(c.label || '').includes('비용') &&
+          !String(c.label || '').includes('전환');
+      });
 
       if (dynamicColumns.length === 0) {
         dynamicColumns = [
@@ -702,7 +803,7 @@
       }
     }
 
-    function switchTab(mediaKey, instantMode = false) {
+    function switchTab(mediaKey, instantMode) {
       activeTab = mediaKey || 'ALL';
       disableChartAnimOnce = Boolean(instantMode);
       renderDashboard();
@@ -710,9 +811,9 @@
     }
 
     function renderDashboard() {
-      const tabs = ['ALL', 'Naver', 'Meta', 'Google'];
-      tabs.forEach(t => {
-        const btn = document.getElementById(`tab-${t}`);
+      var tabs = ['ALL', 'Naver', 'Meta', 'Google'];
+      tabs.forEach(function(t) {
+        var btn = document.getElementById('tab-' + t);
         if (!btn) return;
         if (t === activeTab) {
           btn.className = "tab-btn w-full py-2.5 px-3 text-xs font-bold rounded-lg transition-all bg-emerald-500 text-slate-950 shadow-md cursor-pointer";
@@ -721,8 +822,14 @@
         }
       });
 
-      const badgeEl = document.getElementById('active-media-badge');
+      var badgeEl = document.getElementById('active-media-badge');
       if (badgeEl) badgeEl.innerText = MEDIA_LABEL_MAP[activeTab] || activeTab;
+
+      var filtered = getFilteredRows(activeTab);
+      var stratPeriodLabel = document.getElementById('strategy-period-label');
+      if (stratPeriodLabel) {
+        stratPeriodLabel.innerText = getReportDateRangeLabel(filtered, currentPeriodData);
+      }
 
       renderComments();
       renderKPIsAndTable();
@@ -731,28 +838,32 @@
       renderCreatives();
     }
 
-    // 4. [핵심 수정] 필터링 및 실제 집행 데이터 유무 판별 함수
-    function getFilteredRows(targetTab = activeTab) {
+    // 4. 매체 필터링 및 실제 집행 데이터 유무 판별
+    function getFilteredRows(targetTab) {
+      var tab = targetTab || activeTab;
       if (!actualRawDataset || actualRawDataset.length === 0) return [];
-      if (targetTab === 'ALL') return actualRawDataset;
-      return actualRawDataset.filter(r => matchMediaKey(r.media, targetTab));
+      if (tab === 'ALL') return actualRawDataset;
+      return actualRawDataset.filter(function(r) {
+        return matchMediaKey(r.media, tab);
+      });
     }
 
-    function hasMediaActualDelivery(targetTab = activeTab) {
-      const rows = getFilteredRows(targetTab);
+    function hasMediaActualDelivery(targetTab) {
+      var tab = targetTab || activeTab;
+      var rows = getFilteredRows(tab);
       if (!rows || rows.length === 0) return false;
-      return rows.some(r =>
-        (toCleanNumber(r.impressions) + toCleanNumber(r.reach) + toCleanNumber(r.clicks)) > 0
-      );
+      return rows.some(function(r) {
+        return (toCleanNumber(r.impressions) + toCleanNumber(r.reach) + toCleanNumber(r.clicks)) > 0;
+      });
     }
 
-    // 5. [핵심 수정] 코멘트 정제 및 매체 탭별 완전 독립 추출 로직
+    // 5. 코멘트 정제 및 매체 탭별 완전 독립 추출
     function cleanText(txt) {
       if (!txt) return "";
-      const rawStr = String(txt).trim();
-      const plainText = rawStr
+      var rawStr = String(txt).trim();
+      var plainText = rawStr
         .replace(/<[^>]*>/g, ' ')
-        .replace(/ /gi, ' ')
+        .replace(/\u0026nbsp;/gi, ' ')
         .replace(/\u00A0/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
@@ -773,20 +884,20 @@
 
     function extractComment(periodObj, mediaTab, type) {
       if (!periodObj) return "";
-      const comments = periodObj.comments || {};
-      const commentKeys = Object.keys(comments);
+      var comments = periodObj.comments || {};
+      var commentKeys = Object.keys(comments);
 
-      // 선택된 매체 탭과 정확히 일치하는 키만 독립 조회 (타 매체·ALL 간 무단 복제 차단)
-      for (let i = 0; i < commentKeys.length; i++) {
-        const k = commentKeys[i];
+      // 선택된 매체 탭과 정확히 일치하는 키만 독립 조회 (타 매체/ALL 간 무단 복제 차단)
+      for (var i = 0; i < commentKeys.length; i++) {
+        var k = commentKeys[i];
         if (matchMediaKey(k, mediaTab) && comments[k] && cleanText(comments[k][type])) {
           return cleanText(comments[k][type]);
         }
       }
 
-      // 레거시 단일 구조(comments 객체 자체가 비어 있는 구버전 데이터)일 때만 ALL 탭 한정 루트 참조
+      // 구버전 단일 구조(comments 객체 자체가 비어 있을 때)만 ALL 탭 한정 루트 참조
       if (commentKeys.length === 0 && mediaTab === 'ALL') {
-        const rootKey = type === 'strategy' ? 'strategyComment' : 'anomalyComment';
+        var rootKey = type === 'strategy' ? 'strategyComment' : 'anomalyComment';
         return cleanText(periodObj[rootKey]);
       }
 
@@ -794,141 +905,142 @@
     }
 
     function renderComments() {
-      const strategyBody = document.getElementById('strategy-comment-body');
-      const anomalyBody = document.getElementById('anomaly-comment-body');
+      var strategyBody = document.getElementById('strategy-comment-body');
+      var anomalyBody = document.getElementById('anomaly-comment-body');
       if (!strategyBody || !anomalyBody) return;
 
-      const hasActualData = hasMediaActualDelivery(activeTab);
-      const currentTabLabel = MEDIA_LABEL_MAP[activeTab] || activeTab;
+      var hasActualData = hasMediaActualDelivery(activeTab);
+      var currentTabLabel = MEDIA_LABEL_MAP[activeTab] || activeTab;
 
-      // 1) 집행 데이터가 없는 매체 탭은 강제 공란 처리 (정원용 페이지와 동일 규칙)
+      // 1) 집행 데이터가 없는 매체 탭은 정원용 페이지와 동일하게 강제 공란 처리
       if (!hasActualData) {
-        strategyBody.innerHTML = `
-          <div class="py-8 text-center text-slate-500 font-sans">
-            <span class="text-base font-bold text-slate-400 block mb-1">집행 내역 없음 (공란)</span>
-            해당 기간 내 집행된 <strong class="text-emerald-400">[${escapeHtml(currentTabLabel)}]</strong> 광고 데이터가 존재하지 않아 공란 처리되었습니다.
-          </div>`;
+        strategyBody.innerHTML =
+          '<div class="py-8 text-center text-slate-500 font-sans">' +
+            '<span class="text-base font-bold text-slate-400 block mb-1">집행 내역 없음 (공란)</span>' +
+            '해당 기간 내 집행된 <strong class="text-yellow-300">[' + escapeHtml(currentTabLabel) + ']</strong> 광고 데이터가 존재하지 않아 공란 처리되었습니다.' +
+          '</div>';
 
-        anomalyBody.innerHTML = `
-          <div class="py-6 text-center text-slate-500 font-sans text-xs">
-            해당 기간 내 집행된 <strong class="text-amber-400">[${escapeHtml(currentTabLabel)}]</strong> 광고가 없으므로 보고 내역이 없습니다.
-          </div>`;
+        anomalyBody.innerHTML =
+          '<div class="py-6 text-center text-slate-500 font-sans text-xs">' +
+            '해당 기간 내 집행된 <strong class="text-yellow-300">[' + escapeHtml(currentTabLabel) + ']</strong> 광고가 없으므로 보고 내역이 없습니다.' +
+          '</div>';
         return;
       }
 
-      // 2) 집행 데이터가 있는 탭이라도 코멘트가 비어 있으면 타 매체 내용을 끌어오지 않고 공란 표기
-      const stratText = extractComment(currentPeriodData, activeTab, 'strategy');
-      const anomText = extractComment(currentPeriodData, activeTab, 'anomaly');
+      // 2) 집행 데이터가 있는 탭이라도 미작성 코멘트는 타 매체 내용을 끌어오지 않고 공란 표기
+      var stratText = extractComment(currentPeriodData, activeTab, 'strategy');
+      var anomText = extractComment(currentPeriodData, activeTab, 'anomaly');
 
       if (stratText) {
         strategyBody.innerHTML = stratText;
       } else {
-        strategyBody.innerHTML = `
-          <div class="py-8 text-center text-slate-500 font-sans">
-            <span class="text-base font-bold text-slate-400 block mb-1">등록된 코멘트 없음 (공란)</span>
-            <strong class="text-blue-400">[${escapeHtml(currentTabLabel)}]</strong> 탭에 작성된 전략 코멘트가 없어 공란 처리되었습니다.
-          </div>`;
+        strategyBody.innerHTML =
+          '<div class="py-8 text-center text-slate-500 font-sans">' +
+            '<span class="text-base font-bold text-slate-400 block mb-1">등록된 코멘트 없음 (공란)</span>' +
+            '<strong class="text-yellow-300">[' + escapeHtml(currentTabLabel) + ']</strong> 탭에 작성된 전략 코멘트가 없어 공란 처리되었습니다.' +
+          '</div>';
       }
 
       if (anomText) {
         if (anomText.includes('<li>') || anomText.includes('<p>') || anomText.includes('<div')) {
           anomalyBody.innerHTML = anomText;
         } else {
-          const lines = anomText.split('\n').filter(t => t.trim() !== '');
-          anomalyBody.innerHTML = `<ul class="text-xs leading-relaxed text-slate-300 space-y-2 list-disc list-inside">${lines.map(a => `<li><strong class="text-slate-100">${escapeHtml(a)}</strong></li>`).join('')}</ul>`;
+          var lines = anomText.split('\n').filter(function(t) { return t.trim() !== ''; });
+          var listHtml = lines.map(function(a) {
+            return '<li><strong class="text-slate-100">' + escapeHtml(a) + '</strong></li>';
+          }).join('');
+          anomalyBody.innerHTML = '<ul class="text-xs leading-relaxed text-slate-300 space-y-2 list-disc list-inside">' + listHtml + '</ul>';
         }
       } else {
-        anomalyBody.innerHTML = `
-          <div class="py-6 text-center text-slate-500 font-sans text-xs">
-            <strong class="text-amber-400">[${escapeHtml(currentTabLabel)}]</strong> 탭에 등록된 운영 이슈 내역이 없습니다.
-          </div>`;
+        anomalyBody.innerHTML =
+          '<div class="py-6 text-center text-slate-500 font-sans text-xs">' +
+            '<strong class="text-yellow-300">[' + escapeHtml(currentTabLabel) + ']</strong> 탭에 등록된 운영 이슈 내역이 없습니다.' +
+          '</div>';
       }
     }
 
-    // 6. 핵심 지표 카드 및 테이블 동적 렌더링 (더미 수치·0.09% 하드코딩 오류 제거)
+    // 6. 핵심 지표 KPI 카드 및 일별 테이블 렌더링
     function renderKPIsAndTable() {
-      const filtered = getFilteredRows(activeTab);
-      const currentTabLabel = MEDIA_LABEL_MAP[activeTab] || activeTab;
-      const kpiContainer = document.getElementById('kpi-cards-container');
+      var filtered = getFilteredRows(activeTab);
+      var currentTabLabel = MEDIA_LABEL_MAP[activeTab] || activeTab;
+      var kpiContainer = document.getElementById('kpi-cards-container');
       kpiContainer.innerHTML = '';
 
-      const hasClicks = dynamicColumns.some(c => c.key === 'clicks');
-      const hasImp = dynamicColumns.some(c => c.key === 'impressions');
+      var hasClicks = dynamicColumns.some(function(c) { return c.key === 'clicks'; });
+      var hasImp = dynamicColumns.some(function(c) { return c.key === 'impressions'; });
 
-      const colTotals = {};
-      dynamicColumns.forEach(c => { colTotals[c.key] = 0; });
+      var colTotals = {};
+      dynamicColumns.forEach(function(c) { colTotals[c.key] = 0; });
 
-      filtered.forEach(r => {
-        dynamicColumns.forEach(c => {
+      filtered.forEach(function(r) {
+        dynamicColumns.forEach(function(c) {
           colTotals[c.key] += toCleanNumber(r[c.key]);
         });
       });
 
-      dynamicColumns.forEach(c => {
-        const valStr = formatNum(colTotals[c.key]);
-        const valColor = c.key === 'clicks' ? "text-emerald-400" : "text-white";
+      dynamicColumns.forEach(function(c) {
+        var valStr = formatNum(colTotals[c.key]);
+        var valColor = c.key === 'clicks' ? "text-emerald-400" : "text-white";
 
-        kpiContainer.innerHTML += `
-          <div class="interactive-card p-4 !rounded-xl">
-            <p class="text-[11px] font-semibold text-slate-400 mb-1">총 ${escapeHtml(c.label)}</p>
-            <p class="text-base sm:text-xl font-bold font-mono ${valColor}">${valStr}</p>
-          </div>
-        `;
+        kpiContainer.innerHTML +=
+          '<div class="interactive-card p-4 !rounded-xl">' +
+            '<p class="text-[11px] font-semibold text-slate-400 mb-1">총 ' + escapeHtml(c.label) + '</p>' +
+            '<p class="text-base sm:text-xl font-bold font-mono ' + valColor + '">' + valStr + '</p>' +
+          '</div>';
       });
 
       if (hasClicks && hasImp) {
-        const ctr = colTotals['impressions'] > 0
+        var ctr = colTotals['impressions'] > 0
           ? ((colTotals['clicks'] / colTotals['impressions']) * 100).toFixed(2) + "%"
           : "0.00%";
-        kpiContainer.innerHTML += `
-          <div class="interactive-card p-4 !rounded-xl">
-            <p class="text-[11px] font-semibold text-slate-400 mb-1">평균 클릭률 (CTR)</p>
-            <p class="text-base sm:text-xl font-bold font-mono text-cyan-400">${ctr}</p>
-          </div>
-        `;
+        kpiContainer.innerHTML +=
+          '<div class="interactive-card p-4 !rounded-xl">' +
+            '<p class="text-[11px] font-semibold text-slate-400 mb-1">평균 클릭률 (CTR)</p>' +
+            '<p class="text-base sm:text-xl font-bold font-mono text-cyan-400">' + ctr + '</p>' +
+          '</div>';
       }
 
-      const theadRow = document.getElementById('table-header-row');
-      let theadHTML = `
-        <tr>
-          <th class="py-3 px-4">집행일자</th>
-          <th class="py-3 px-4">매체</th>
-      `;
-      dynamicColumns.forEach(c => {
-        const align = (c.key === 'media' || c.key === 'date') ? 'text-left' : 'text-right';
-        const color = c.key === 'clicks' ? 'text-emerald-400' : '';
-        theadHTML += `<th class="py-3 px-4 ${align} ${color}">${escapeHtml(c.label)}</th>`;
+      var theadRow = document.getElementById('table-header-row');
+      var theadHTML = '<tr><th class="py-3 px-4">집행일자</th><th class="py-3 px-4">매체</th>';
+      dynamicColumns.forEach(function(c) {
+        var align = (c.key === 'media' || c.key === 'date') ? 'text-left' : 'text-right';
+        var color = c.key === 'clicks' ? 'text-emerald-400' : '';
+        theadHTML += '<th class="py-3 px-4 ' + align + ' ' + color + '">' + escapeHtml(c.label) + '</th>';
       });
-      if (hasClicks && hasImp) theadHTML += `<th class="py-3 px-4 text-right text-cyan-400">클릭률 (CTR)</th>`;
-      theadHTML += `</tr>`;
+      if (hasClicks && hasImp) theadHTML += '<th class="py-3 px-4 text-right text-cyan-400">클릭률 (CTR)</th>';
+      theadHTML += '</tr>';
       theadRow.innerHTML = theadHTML;
 
-      const uniqueDaysCount = new Set(filtered.map(r => r.date)).size;
-      document.getElementById('table-row-count').innerText = uniqueDaysCount;
+      var uniqueDates = {};
+      filtered.forEach(function(r) { uniqueDates[r.date] = true; });
+      var rowCountEl = document.getElementById('table-row-count');
+      if (rowCountEl) rowCountEl.innerText = Object.keys(uniqueDates).length;
 
-      const tbody = document.getElementById('pivot-table-body');
+      var tbody = document.getElementById('pivot-table-body');
       tbody.innerHTML = '';
 
       if (filtered.length === 0) {
-        const colSpan = dynamicColumns.length + (hasClicks && hasImp ? 1 : 0) + 2;
-        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-8 text-center text-slate-500 font-sans">선택하신 매체(${escapeHtml(currentTabLabel)})에 집행된 데이터가 없습니다.</td></tr>`;
+        var colSpan = dynamicColumns.length + (hasClicks && hasImp ? 1 : 0) + 2;
+        tbody.innerHTML = '<tr><td colspan="' + colSpan + '" class="py-8 text-center text-slate-500 font-sans">선택하신 매체(' + escapeHtml(currentTabLabel) + ')에 집행된 데이터가 없습니다.</td></tr>';
         return;
       }
 
-      const sorted = [...filtered].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      var sorted = filtered.slice().sort(function(a, b) {
+        return String(b.date).localeCompare(String(a.date));
+      });
 
-      sorted.forEach(row => {
-        const rowImp = toCleanNumber(row.impressions);
-        const rowClicks = toCleanNumber(row.clicks);
-        const rowCtr = rowImp > 0 ? ((rowClicks / rowImp) * 100).toFixed(2) + "%" : "0.00%";
+      sorted.forEach(function(row) {
+        var rowImp = toCleanNumber(row.impressions);
+        var rowClicks = toCleanNumber(row.clicks);
+        var rowCtr = rowImp > 0 ? ((rowClicks / rowImp) * 100).toFixed(2) + "%" : "0.00%";
 
-        const mediaLower = String(row.media || '').toLowerCase();
-        const isNaver = mediaLower.includes('naver') || mediaLower.includes('네이버');
-        const isMeta = mediaLower.includes('meta') || mediaLower.includes('메타');
-        const isGoogle = mediaLower.includes('google') || mediaLower.includes('구글');
+        var mediaLower = String(row.media || '').toLowerCase();
+        var isNaver = mediaLower.includes('naver') || mediaLower.includes('네이버');
+        var isMeta = mediaLower.includes('meta') || mediaLower.includes('메타');
+        var isGoogle = mediaLower.includes('google') || mediaLower.includes('구글');
 
-        let badgeClass = 'bg-slate-800 text-slate-300 border border-slate-700';
-        let mediaDisplayName = row.media || '기타';
+        var badgeClass = 'bg-slate-800 text-slate-300 border border-slate-700';
+        var mediaDisplayName = row.media || '기타';
         if (isNaver) {
           badgeClass = 'bg-emerald-950 text-emerald-400 border border-emerald-800';
           mediaDisplayName = '네이버';
@@ -940,34 +1052,31 @@
           mediaDisplayName = '구글';
         }
 
-        let trHTML = `
-          <td class="py-3 px-4 font-sans font-medium text-slate-300">${escapeHtml(row.date)}</td>
-          <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">
-              ${escapeHtml(mediaDisplayName)}
-            </span>
-          </td>
-        `;
+        var trHTML =
+          '<td class="py-3 px-4 font-sans font-medium text-slate-300">' + escapeHtml(row.date) + '</td>' +
+          '<td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ' + badgeClass + '">' + escapeHtml(mediaDisplayName) + '</span></td>';
 
-        dynamicColumns.forEach(c => {
-          const val = row[c.key] !== undefined ? row[c.key] : 0;
-          const displayVal = formatNum(val);
-          const fontColor = c.key === 'clicks' ? 'text-emerald-400 font-bold' : 'text-slate-300';
-          trHTML += `<td class="py-3 px-4 text-right ${fontColor}">${displayVal}</td>`;
+        dynamicColumns.forEach(function(c) {
+          var val = row[c.key] !== undefined ? row[c.key] : 0;
+          var displayVal = formatNum(val);
+          var fontColor = c.key === 'clicks' ? 'text-emerald-400 font-bold' : 'text-slate-300';
+          trHTML += '<td class="py-3 px-4 text-right ' + fontColor + '">' + displayVal + '</td>';
         });
 
-        if (hasClicks && hasImp) trHTML += `<td class="py-3 px-4 text-right text-cyan-400 font-semibold">${rowCtr}</td>`;
+        if (hasClicks && hasImp) {
+          trHTML += '<td class="py-3 px-4 text-right text-cyan-400 font-semibold">' + rowCtr + '</td>';
+        }
 
-        const tr = document.createElement('tr');
+        var tr = document.createElement('tr');
         tr.className = "hover:bg-slate-800/40 transition-colors";
         tr.innerHTML = trHTML;
         tbody.appendChild(tr);
       });
     }
 
-    // 7. 일별 추이 차트 (노출수 막대 + 클릭수 선)
+    // 7. 일별 추이 차트
     function renderTrendChart() {
-      const filtered = getFilteredRows(activeTab);
+      var filtered = getFilteredRows(activeTab);
 
       if (trendChartInstance) {
         trendChartInstance.destroy();
@@ -979,26 +1088,25 @@
         return;
       }
 
-      const dateMap = {};
-      filtered.forEach(r => {
-        const d = r.date;
+      var dateMap = {};
+      filtered.forEach(function(r) {
+        var d = r.date;
         if (!dateMap[d]) dateMap[d] = { leftVal: 0, clicks: 0 };
         dateMap[d].leftVal += toCleanNumber(r.impressions);
         dateMap[d].clicks += toCleanNumber(r.clicks);
       });
 
-      const dates = Object.keys(dateMap).sort();
-      const leftArr = dates.map(d => dateMap[d].leftVal);
-      const clickArr = dates.map(d => dateMap[d].clicks);
+      var dates = Object.keys(dateMap).sort();
+      var leftArr = dates.map(function(d) { return dateMap[d].leftVal; });
+      var clickArr = dates.map(function(d) { return dateMap[d].clicks; });
 
       document.getElementById('trend-chart-legend').innerText = "좌축: 노출수(회) / 우축: 클릭수(건)";
 
-      const ctx = document.getElementById('trendChart').getContext('2d');
-
+      var ctx = document.getElementById('trendChart').getContext('2d');
       trendChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: dates.map(d => String(d).length >= 10 ? String(d).substring(5) : String(d)),
+          labels: dates.map(function(d) { return String(d).length >= 10 ? String(d).substring(5) : String(d); }),
           datasets: [
             {
               type: 'line',
@@ -1047,22 +1155,22 @@
       });
     }
 
-    // 8. 매체별 비중 도넛 차트 (하드코딩 더미값 제거)
+    // 8. 매체별 비중 도넛 차트
     function renderDonutChart() {
-      let naverClicks = 0;
-      let metaClicks = 0;
-      let googleClicks = 0;
+      var naverClicks = 0;
+      var metaClicks = 0;
+      var googleClicks = 0;
 
-      actualRawDataset.forEach(r => {
-        const m = String(r.media || '').toLowerCase();
-        const c = toCleanNumber(r.clicks);
+      actualRawDataset.forEach(function(r) {
+        var m = String(r.media || '').toLowerCase();
+        var c = toCleanNumber(r.clicks);
         if (m.includes('naver') || m.includes('네이버')) naverClicks += c;
         else if (m.includes('meta') || m.includes('메타')) metaClicks += c;
         else if (m.includes('google') || m.includes('구글')) googleClicks += c;
       });
 
-      const totalClicks = naverClicks + metaClicks + googleClicks;
-      const msgElem = document.getElementById('no-donut-data-msg');
+      var totalClicks = naverClicks + metaClicks + googleClicks;
+      var msgElem = document.getElementById('no-donut-data-msg');
 
       if (donutChartInstance) {
         donutChartInstance.destroy();
@@ -1071,25 +1179,24 @@
 
       if (totalClicks <= 0) {
         if (msgElem) msgElem.classList.remove('hidden');
-        document.getElementById('donut-legend-info').innerHTML = `
-          <div class="flex items-center space-x-1.5 opacity-60"><span class="w-2.5 h-2.5 rounded-full bg-[#1877F2]"></span><span class="text-slate-400">메타</span><span class="font-mono text-slate-400">0.0%</span></div>
-          <div class="flex items-center space-x-1.5 opacity-60"><span class="w-2.5 h-2.5 rounded-full bg-[#03C75A]"></span><span class="text-slate-400">네이버</span><span class="font-mono text-slate-400">0.0%</span></div>
-          <div class="flex items-center space-x-1.5 opacity-60"><span class="w-2.5 h-2.5 rounded-full bg-[#EA4335]"></span><span class="text-slate-400">구글</span><span class="font-mono text-slate-400">0.0%</span></div>
-        `;
+        document.getElementById('donut-legend-info').innerHTML =
+          '<div class="flex items-center space-x-1.5 opacity-60"><span class="w-2.5 h-2.5 rounded-full bg-[#1877F2]"></span><span class="text-slate-400">메타</span><span class="font-mono text-slate-400">0.0%</span></div>' +
+          '<div class="flex items-center space-x-1.5 opacity-60"><span class="w-2.5 h-2.5 rounded-full bg-[#03C75A]"></span><span class="text-slate-400">네이버</span><span class="font-mono text-slate-400">0.0%</span></div>' +
+          '<div class="flex items-center space-x-1.5 opacity-60"><span class="w-2.5 h-2.5 rounded-full bg-[#EA4335]"></span><span class="text-slate-400">구글</span><span class="font-mono text-slate-400">0.0%</span></div>';
         return;
       } else if (msgElem) {
         msgElem.classList.add('hidden');
       }
 
-      const mediaLabels = ['메타 (Meta)', '네이버 (Naver)', '구글 (Google)'];
-      const rawClicksData = [metaClicks, naverClicks, googleClicks];
+      var mediaLabels = ['메타 (Meta)', '네이버 (Naver)', '구글 (Google)'];
+      var rawClicksData = [metaClicks, naverClicks, googleClicks];
 
-      const baseColors = ['#1877F2', '#03C75A', '#EA4335'];
-      const dimColors = ['rgba(24, 119, 242, 0.25)', 'rgba(3, 199, 90, 0.25)', 'rgba(234, 67, 53, 0.25)'];
+      var baseColors = ['#1877F2', '#03C75A', '#EA4335'];
+      var dimColors = ['rgba(24, 119, 242, 0.25)', 'rgba(3, 199, 90, 0.25)', 'rgba(234, 67, 53, 0.25)'];
 
-      let glowIndex = -1;
-      let finalColors = [...baseColors];
-      let offsetArray = [0, 0, 0];
+      var glowIndex = -1;
+      var finalColors = baseColors.slice();
+      var offsetArray = [0, 0, 0];
 
       if (activeTab === 'Naver') {
         glowIndex = 1;
@@ -1105,8 +1212,7 @@
         offsetArray[2] = 12;
       }
 
-      const ctx = document.getElementById('donutChart').getContext('2d');
-
+      var ctx = document.getElementById('donutChart').getContext('2d');
       donutChartInstance = new Chart(ctx, {
         type: 'doughnut',
         data: {
@@ -1133,10 +1239,10 @@
               borderColor: '#334155',
               borderWidth: 1,
               callbacks: {
-                label: (c) => {
-                  const val = c.raw || 0;
-                  const pct = totalClicks > 0 ? ((val / totalClicks) * 100).toFixed(1) : '0.0';
-                  return ` ${c.label}: ${val.toLocaleString()}회 (${pct}%)`;
+                label: function(c) {
+                  var val = c.raw || 0;
+                  var pct = totalClicks > 0 ? ((val / totalClicks) * 100).toFixed(1) : '0.0';
+                  return ' ' + c.label + ': ' + val.toLocaleString() + '회 (' + pct + '%)';
                 }
               }
             }
@@ -1144,50 +1250,46 @@
         }
       });
 
-      const metaPct = ((metaClicks / totalClicks) * 100).toFixed(1);
-      const naverPct = ((naverClicks / totalClicks) * 100).toFixed(1);
-      const googlePct = ((googleClicks / totalClicks) * 100).toFixed(1);
+      var metaPct = ((metaClicks / totalClicks) * 100).toFixed(1);
+      var naverPct = ((naverClicks / totalClicks) * 100).toFixed(1);
+      var googlePct = ((googleClicks / totalClicks) * 100).toFixed(1);
 
-      document.getElementById('donut-legend-info').innerHTML = `
-        <div class="flex items-center space-x-1.5 ${activeTab === 'Meta' ? 'scale-105 font-bold' : 'opacity-70'}">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#1877F2]"></span>
-          <span class="${activeTab === 'Meta' ? 'text-white' : 'text-slate-400'}">메타</span>
-          <span class="font-mono ${activeTab === 'Meta' ? 'text-blue-400 font-bold' : 'text-slate-300'}">${metaPct}%</span>
-        </div>
-        <div class="flex items-center space-x-1.5 ${activeTab === 'Naver' ? 'scale-105 font-bold' : 'opacity-70'}">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#03C75A]"></span>
-          <span class="${activeTab === 'Naver' ? 'text-white' : 'text-slate-400'}">네이버</span>
-          <span class="font-mono ${activeTab === 'Naver' ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${naverPct}%</span>
-        </div>
-        <div class="flex items-center space-x-1.5 ${activeTab === 'Google' ? 'scale-105 font-bold' : 'opacity-50'}">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#EA4335]"></span>
-          <span class="${activeTab === 'Google' ? 'text-white' : 'text-slate-400'}">구글</span>
-          <span class="font-mono ${activeTab === 'Google' ? 'text-rose-400 font-bold' : 'text-slate-400'}">${googlePct}%</span>
-        </div>
-      `;
+      document.getElementById('donut-legend-info').innerHTML =
+        '<div class="flex items-center space-x-1.5 ' + (activeTab === 'Meta' ? 'scale-105 font-bold' : 'opacity-70') + '">' +
+          '<span class="w-2.5 h-2.5 rounded-full bg-[#1877F2]"></span>' +
+          '<span class="' + (activeTab === 'Meta' ? 'text-white' : 'text-slate-400') + '">메타</span>' +
+          '<span class="font-mono ' + (activeTab === 'Meta' ? 'text-blue-400 font-bold' : 'text-slate-300') + '">' + metaPct + '%</span>' +
+        '</div>' +
+        '<div class="flex items-center space-x-1.5 ' + (activeTab === 'Naver' ? 'scale-105 font-bold' : 'opacity-70') + '">' +
+          '<span class="w-2.5 h-2.5 rounded-full bg-[#03C75A]"></span>' +
+          '<span class="' + (activeTab === 'Naver' ? 'text-white' : 'text-slate-400') + '">네이버</span>' +
+          '<span class="font-mono ' + (activeTab === 'Naver' ? 'text-emerald-400 font-bold' : 'text-slate-300') + '">' + naverPct + '%</span>' +
+        '</div>' +
+        '<div class="flex items-center space-x-1.5 ' + (activeTab === 'Google' ? 'scale-105 font-bold' : 'opacity-50') + '">' +
+          '<span class="w-2.5 h-2.5 rounded-full bg-[#EA4335]"></span>' +
+          '<span class="' + (activeTab === 'Google' ? 'text-white' : 'text-slate-400') + '">구글</span>' +
+          '<span class="font-mono ' + (activeTab === 'Google' ? 'text-rose-400 font-bold' : 'text-slate-400') + '">' + googlePct + '%</span>' +
+        '</div>';
     }
 
-    // 9. [핵심 수정] 크리에이티브(소재) 매체별 완전 독립 추출 및 렌더링
+    // 9. 크리에이티브(소재) 매체별 완전 독립 추출 및 렌더링
     function getCreativesForCurrentTab() {
       // 실제 집행 데이터가 없는 매체 탭은 소재 영역 강제 숨김
       if (!hasMediaActualDelivery(activeTab)) return [];
 
       if (!currentPeriodData || !currentPeriodData.creatives) return [];
-      const raw = currentPeriodData.creatives;
+      var raw = currentPeriodData.creatives;
 
-      // 배열 구조일 경우: 매체 속성이 현재 탭과 일치하는 소재만 필터링
       if (Array.isArray(raw)) {
         if (activeTab === 'ALL') {
-          return raw.filter(item => !item.media || matchMediaKey(item.media, 'ALL'));
+          return raw.filter(function(item) { return !item.media || matchMediaKey(item.media, 'ALL'); });
         }
-        return raw.filter(item => item.media && matchMediaKey(item.media, activeTab));
+        return raw.filter(function(item) { return item.media && matchMediaKey(item.media, activeTab); });
       }
 
-      // 객체 구조({ ALL: [...], Meta: [...], Naver: [...], Google: [...] })일 경우:
-      // 현재 선택된 탭과 정확히 일치하는 키의 소재만 독립 반환 (ALL 무단 복제 차단)
       if (typeof raw === 'object') {
-        let list = [];
-        Object.keys(raw).forEach((k) => {
+        var list = [];
+        Object.keys(raw).forEach(function(k) {
           if (matchMediaKey(k, activeTab) && Array.isArray(raw[k])) {
             list = list.concat(raw[k]);
           }
@@ -1199,41 +1301,41 @@
     }
 
     function renderCreatives() {
-      const creativeSec = document.getElementById('creative-feedback-section');
-      const creativeCon = document.getElementById('creative-container');
-      const countBadge = document.getElementById('creative-count-badge');
+      var creativeSec = document.getElementById('creative-feedback-section');
+      var creativeCon = document.getElementById('creative-container');
+      var countBadge = document.getElementById('creative-count-badge');
       if (!creativeSec || !creativeCon) return;
 
-      const creatives = getCreativesForCurrentTab();
+      var creatives = getCreativesForCurrentTab();
       currentCreativesList = creatives;
 
       if (creatives && creatives.length > 0) {
         creativeSec.classList.remove('hidden');
         if (countBadge) countBadge.innerText = creatives.length;
 
-        creativeCon.innerHTML = creatives.map((c, idx) => {
-          const isFeatured = idx === 0 ? 'featured-shimmer' : '';
-          const badgeHtml = idx === 0
-            ? `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-950/90 text-indigo-300 border border-indigo-700/80 backdrop-blur-sm">🏆 BEST #1</span>`
-            : `<span class="absolute top-3 left-3 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-950/80 text-blue-400 border border-blue-800/80 backdrop-blur-sm">소재 #${idx + 1}</span>`;
-          const safeTitle = escapeHtml(c.title || '등록된 소재명 없음');
-          const safeFeedback = escapeHtml(c.feedback || '소재에 대한 피드백이 등록되지 않았습니다.');
-          const safeImage = escapeHtml(c.image || '');
+        creativeCon.innerHTML = creatives.map(function(c, idx) {
+          var isFeatured = idx === 0 ? 'featured-shimmer' : '';
+          var badgeHtml = idx === 0
+            ? '<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-950/90 text-indigo-300 border border-indigo-700/80 backdrop-blur-sm">🏆 BEST #1</span>'
+            : '<span class="absolute top-3 left-3 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-950/80 text-blue-400 border border-blue-800/80 backdrop-blur-sm">소재 #' + (idx + 1) + '</span>';
+          var safeTitle = escapeHtml(c.title || '등록된 소재명 없음');
+          var safeFeedback = escapeHtml(c.feedback || '소재에 대한 피드백이 등록되지 않았습니다.');
+          var safeImage = escapeHtml(c.image || '');
 
-          return `
-            <div class="interactive-card ${isFeatured} flex flex-col cursor-pointer group" onclick="openCreativeModal(${idx})">
-              <div class="h-60 sm:h-64 bg-slate-950 flex items-center justify-center border-b border-slate-800 p-3 relative">
-                <img src="${safeImage}" class="max-w-full max-h-full object-contain rounded-lg shadow-sm transition-transform duration-500 group-hover:scale-105" alt="${safeTitle}" loading="lazy">
-                ${badgeHtml}
-              </div>
-              <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between bg-transparent">
-                <div>
-                  <h4 class="text-xs sm:text-sm font-bold text-white mb-2 leading-snug group-hover:text-emerald-400 transition-colors">${safeTitle}</h4>
-                  <p class="text-xs text-slate-300 whitespace-pre-line leading-relaxed font-sans line-clamp-3">${safeFeedback}</p>
-                </div>
-              </div>
-            </div>
-          `;
+          return (
+            '<div class="interactive-card ' + isFeatured + ' flex flex-col cursor-pointer group" onclick="openCreativeModal(' + idx + ')">' +
+              '<div class="h-60 sm:h-64 bg-slate-950 flex items-center justify-center border-b border-slate-800 p-3 relative">' +
+                '<img src="' + safeImage + '" class="max-w-full max-h-full object-contain rounded-lg shadow-sm transition-transform duration-500 group-hover:scale-105" alt="' + safeTitle + '" loading="lazy">' +
+                badgeHtml +
+              '</div>' +
+              '<div class="p-4 sm:p-5 flex-grow flex flex-col justify-between bg-transparent">' +
+                '<div>' +
+                  '<h4 class="text-xs sm:text-sm font-bold text-white mb-2 leading-snug group-hover:text-emerald-400 transition-colors">' + safeTitle + '</h4>' +
+                  '<p class="text-xs text-slate-300 whitespace-pre-line leading-relaxed font-sans line-clamp-3">' + safeFeedback + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
         }).join('');
       } else {
         creativeSec.classList.add('hidden');
@@ -1243,53 +1345,79 @@
     }
 
     function openCreativeModal(idx) {
-      const item = currentCreativesList[idx];
+      var item = currentCreativesList[idx];
       if (!item) return;
       document.getElementById('modal-creative-img').src = item.image || '';
       document.getElementById('modal-creative-title').innerText = item.title || '광고 소재 상세';
       document.getElementById('modal-creative-feedback').innerText = item.feedback || '소재에 대한 피드백이 등록되지 않았습니다.';
       document.getElementById('creativeDetailModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeCreativeModal() {
-      document.getElementById('creativeDetailModal').classList.remove('active');
+      var modal = document.getElementById('creativeDetailModal');
+      if (modal) modal.classList.remove('active');
+      document.body.style.overflow = '';
     }
 
     // 10. 매체 선택형 무결점 A4 PDF 출력 엔진
     function openPdfSelectModal() {
-      document.getElementById('pdf-count-ALL').innerText = `데이터 ${getFilteredRows('ALL').length}건`;
-      document.getElementById('pdf-count-Naver').innerText = `데이터 ${getFilteredRows('Naver').length}건`;
-      document.getElementById('pdf-count-Meta').innerText = `데이터 ${getFilteredRows('Meta').length}건`;
-      document.getElementById('pdf-count-Google').innerText = `데이터 ${getFilteredRows('Google').length}건`;
+      document.getElementById('pdf-count-ALL').innerText = '데이터 ' + getFilteredRows('ALL').length + '건';
+      document.getElementById('pdf-count-Naver').innerText = '데이터 ' + getFilteredRows('Naver').length + '건';
+      document.getElementById('pdf-count-Meta').innerText = '데이터 ' + getFilteredRows('Meta').length + '건';
+      document.getElementById('pdf-count-Google').innerText = '데이터 ' + getFilteredRows('Google').length + '건';
       document.getElementById('pdfSelectModal').classList.add('active');
     }
 
     function closePdfSelectModal() {
-      document.getElementById('pdfSelectModal').classList.remove('active');
+      var modal = document.getElementById('pdfSelectModal');
+      if (modal) modal.classList.remove('active');
     }
 
     function startMediaPdfPrint(selectedMedia) {
       closePdfSelectModal();
       switchTab(selectedMedia, true);
 
-      const mediaFileLabel = {
+      var mediaFileLabelMap = {
         ALL: '통합전체',
         Naver: '네이버검색',
         Meta: '메타',
         Google: '구글애즈'
-      }[selectedMedia] || selectedMedia;
+      };
+      var mediaFileLabel = mediaFileLabelMap[selectedMedia] || selectedMedia;
 
-      const originalTitle = document.title;
-      const safeClient = String(matchedClientDisplayName || '포토팟').replace(/[\\/:*?"<>|]/g, '_');
-      const safePeriod = String(currentPeriod || '결산').replace(/[\\/:*?"<>|]/g, '_');
-      document.title = `${safeClient}_${mediaFileLabel}_성과보고서_${safePeriod}`;
+      var originalTitle = document.title;
+      var safeClient = String(matchedClientDisplayName || '포토팟').replace(/[\\/:*?"<>|]/g, '_');
+      var safePeriod = String(currentPeriod || '결산').replace(/[\\/:*?"<>|]/g, '_');
+      document.title = safeClient + '_' + mediaFileLabel + '_성과보고서_' + safePeriod;
 
-      setTimeout(() => {
+      setTimeout(function() {
         if (trendChartInstance) trendChartInstance.resize();
         if (donutChartInstance) donutChartInstance.resize();
         window.print();
         document.title = originalTitle;
       }, 220);
+    }
+
+    // 전역 함수 명시 등록
+    window.switchTab = switchTab;
+    window.openCreativeModal = openCreativeModal;
+    window.closeCreativeModal = closeCreativeModal;
+    window.openPdfSelectModal = openPdfSelectModal;
+    window.closePdfSelectModal = closePdfSelectModal;
+    window.startMediaPdfPrint = startMediaPdfPrint;
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeCreativeModal();
+        closePdfSelectModal();
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadLiveDatabase);
+    } else {
+      loadLiveDatabase();
     }
   </script>
 </body>
