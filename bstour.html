@@ -762,8 +762,8 @@
       if (currentKey && db[currentKey]) {
         return { name: db[currentKey].name || "보성블루투어 주식회사", record: db[currentKey] };
       }
-      if (db["boseong-bluetour"]) {
-        return { name: db["boseong-bluetour"].name || "보성블루투어 주식회사", record: db["boseong-bluetour"] };
+      if (db["bstour"]) {
+        return { name: db["bstour"].name || "보성블루투어 주식회사", record: db["bstour"] };
       }
       if (db["boseongbluetour"]) {
         return { name: db["boseongbluetour"].name || "보성블루투어 주식회사", record: db["boseongbluetour"] };
@@ -824,7 +824,7 @@
 
     async function initDataLoad() {
       var clientName = "보성블루투어 주식회사";
-      var currentFilename = decodeURIComponent(window.location.pathname.split('/').pop() || 'boseong-bluetour.html');
+      var currentFilename = decodeURIComponent(window.location.pathname.split('/').pop() || 'bstour.html');
       
       var remoteDb = null;
       var localDb = null;
