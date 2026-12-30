@@ -1198,6 +1198,16 @@
         const ADMIN_PW_KEY = 'ADMIN_TOWER_PASSWORD';
         const DB_FILE_NAME = 'database.json';
 
+        /* 드롭다운 표시용 영문 키 -> 한글 업체명 매핑 (database.json 키는 유지되어 기존 페이지 연동 안전) */
+        const CLIENT_KO_NAMES = {
+            'Lumy': '루미-밀리언파이',
+            'coway-perfectmall': '코웨이 퍼펙트몰',
+            'gyesog': '계속',
+            'jungwonyong': '정원용회계사',
+            'photopot': '포토팟',
+            'interactive_monthly_ad_performance_dashboard': '월간 성과 대시보드'
+        };
+
         let clientDb = {};
         let uiState = {
             currentClientKey: '루미-밀리언파이',
@@ -1426,8 +1436,9 @@
             document.getElementById('clientSelect').innerHTML = clientKeys.map(function (key) {
                 const item = clientDb[key];
                 const fileName = item.htmlFilename || (key + '.html');
+                const displayName = item.name || CLIENT_KO_NAMES[key] || key;
                 const sel = key === uiState.currentClientKey ? ' selected' : '';
-                return '<option value="' + escapeHtml(key) + '"' + sel + '>' + escapeHtml(key) + ' (' + escapeHtml(fileName) + ')</option>';
+                return '<option value="' + escapeHtml(key) + '"' + sel + '>' + escapeHtml(displayName) + ' (' + escapeHtml(fileName) + ')</option>';
             }).join('');
 
             document.getElementById('clientNameInput').value = uiState.currentClientKey;
