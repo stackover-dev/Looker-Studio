@@ -2151,7 +2151,66 @@
             return new TextDecoder().decode(bytes);
         }
 
-        async function loadDBFromGitHub(silent) {
+        async function loadDBFromGitHub(silent) {async function loadDBFromGitHub(silent) {
+            const cfg = getGitHubConfig();
+            if (!cfg.token) {
+                if (!silent) openTokenModal();
+                return;
+            }
+            const dbRepoPath = buildRepoPath(DB_FILE_NAME);
+            try {
+                const url = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + dbRepoPath + '?ref=' + encodeURIComponent(cfg.branch) + '&t=' + Date.now();
+                const res = await fetch(url, {
+                    headers: {
+                        'Authorization': 'token ' + cfg.token,
+                        'Accept': 'application/vnd.github.v3+json'
+                    }
+                });
+                if (res.status === 404) {
+                    if (!silent) showToast('저장소에 database.json이 없습니다. [GitHub 즉시 배포]를 누르면 자동 생성됩니다.');
+                    return;
+                }
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+
+                const fileMeta = await res.json();
+                let rawBase64 = fileMeta.content || '';
+
+                /* 1MB 초과 파일은 /contents/ 본문이 비어 있으므로 Git Blobs API(최대 100MB)로 조회 */
+                if (!rawBase64.trim() && fileMeta.sha) {
+                    const blobUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/git/blobs/' + fileMeta.sha + '?t=' + Date.now();
+                    const blobRes = await fetch(blobUrl, {
+                        headers: {
+                            'Authorization': 'token ' + cfg.token,
+                            'Accept': 'application/vnd.github.v3+json'
+                        }
+                    });
+                    if (!blobRes.ok) throw new Error('Blob HTTP ' + blobRes.status);
+                    const blobData = await blobRes.json();
+                    rawBase64 = blobData.content || '';
+                }
+
+                const parsedDB = JSON.parse(base64ToUtf8(rawBase64));
+                if (parsedDB && typeof parsedDB === 'object' && Object.keys(parsedDB).length > 0 && !Array.isArray(parsedDB.clients)) {
+                    clientDb = parsedDB;
+                    ensureValidSelection();
+                    try {
+                        localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(clientDb));
+                    } catch (storageErr) {
+                        /* 대용량 DB로 로컬 백업 용량 초과 시에도 원격 동기화는 정상 완료 처리 */
+                    }
+                    renderAll();
+
+                    const badge = document.getElementById('dbStatusBadge');
+                    badge.textContent = '● GitHub 영구 DB 동기화 완료';
+                    badge.style.color = '#34d399';
+                    badge.style.borderColor = 'rgba(16,185,129,0.35)';
+                    badge.style.background = 'rgba(16,185,129,0.12)';
+                    if (!silent) showToast('✅ GitHub 저장소(' + dbRepoPath + ')에서 기존 데이터를 불러왔습니다!');
+                }
+            } catch (err) {
+                if (!silent) showToast('❌ DB 동기화 실패: ' + err.message);
+            }
+        }
             const cfg = getGitHubConfig();
             if (!cfg.token) {
                 if (!silent) openTokenModal();
